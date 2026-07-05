@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Taklifnoma</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: #08231d; color: #d8ded9; font-family: "Montserrat", sans-serif; overflow-x: hidden; }
+section { min-height: 100vh; padding: 80px 25px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; }
+.script { font-family: "Playfair Display", serif; font-style: italic; color: #9fd2c8; }
+.gold { color: #e4bd66; }
+.small-title { letter-spacing: 8px; font-size: 14px; color: #8a9993; margin-bottom: 35px; text-transform: uppercase; }
+.main-title { font-family: "Playfair Display", serif; font-style: italic; font-size: 64px; color: #9fd2c8; margin: 25px 0; }
+.ornament { color: #d9b35f; margin: 25px 0; font-size: 24px; }
+.corner { position: absolute; width: 230px; height: 230px; opacity: 0.35; border: 3px solid #d5ad58; border-radius: 50%; }
+.corner::before, .corner::after { content: ""; position: absolute; inset: -30px; border: 2px solid #d5ad58; transform: rotate(45deg); }
+.top-corner { top: -80px; right: -80px; }
+.bottom-corner { bottom: -80px; left: -80px; }
+.guest-box { background: #d8dfdc; color: #111; padding: 25px 35px; border-radius: 25px; font-size: 30px; margin-bottom: 130px; max-width: 430px; width: 90%; text-align: center; }
+.names { font-family: "Playfair Display", serif; font-style: italic; font-size: 58px; line-height: 1.8; }
+.calendar { width: 100%; max-width: 520px; border: 1px solid #31564c; border-radius: 22px; overflow: hidden; margin-top: 30px; }
+.calendar h2 { padding: 30px; font-family: "Playfair Display", serif; font-style: italic; color: #9fd2c8; font-size: 34px; border-bottom: 1px solid #31564c; }
+.week, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 18px; padding: 22px; font-size: 18px; }
+.week { color: #82918b; font-weight: 600; }
+.days div { height: 34px; display: flex; align-items: center; justify-content: center; color: #efe7d0; font-size: 22px; }
+.active-day { background: #e4bd66; color: white !important; border-radius: 50%; width: 48px; height: 48px !important; margin: auto; font-weight: bold; }
+.time { margin-top: 30px; font-size: 24px; color: #efe7d0; }
+.countdown { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; width: 100%; max-width: 520px; margin-top: 50px; }
+.count-box { border: 1px solid #31564c; border-radius: 20px; padding: 35px 10px; }
+.count-box span { display: block; font-size: 50px; font-family: "Playfair Display", serif; color: #e4bd66; margin-bottom: 15px; }
+.count-box p { letter-spacing: 6px; color: #82918b; font-size: 14px; font-weight: 700; }
+.hall-img { width: 100%; max-width: 560px; border-radius: 20px; border: 1px solid #d9b35f; padding: 10px; margin: 25px 0; }
+.hall-img img { width: 100%; border-radius: 14px; display: block; }
+.hall-name { color: #efe7d0; font-size: 24px; letter-spacing: 2px; font-weight: 700; margin-top: 20px; }
+.address { font-size: 28px; margin: 15px 0 35px; }
+.map-btn { border: 2px solid #d9b35f; color: #d9b35f; padding: 18px 35px; border-radius: 40px; text-decoration: none; letter-spacing: 5px; font-weight: 700; display: inline-block; }
+.wish-title { font-size: 48px; margin: 30px 0; }
+.wish-text { max-width: 520px; font-size: 22px; line-height: 1.9; color: #c7d0cb; }
+.music-btn { position: fixed; right: 25px; bottom: 25px; width: 70px; height: 70px; border-radius: 50%; border: none; background: #f2d8d8; color: #d47b7b; font-size: 28px; z-index: 100; cursor: pointer; }
+.scroll-text { position: absolute; bottom: 70px; letter-spacing: 8px; color: #7f908a; font-size: 13px; }
+.mouse { position: absolute; bottom: 25px; width: 34px; height: 55px; border: 2px solid #7f908a; border-radius: 20px; }
+.mouse::after { content: ""; position: absolute; top: 10px; left: 50%; width: 5px; height: 10px; background: #7f908a; border-radius: 5px; transform: translateX(-50%); animation: scroll 1.4s infinite; }
+@keyframes scroll { 0% { opacity: 1; top: 10px; } 100% { opacity: 0; top: 28px; } }
+@media (max-width: 480px) { .main-title { font-size: 52px; } .names { font-size: 48px; } .guest-box { font-size: 24px; } .count-box span { font-size: 44px; } .address { font-size: 24px; } }
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" onclick="toggleMusic()">🔊</button>
+
+<audio id="music" loop>
+  <source src="music.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<section>
+  <div class="corner top-corner"></div>
+  <div class="corner bottom-corner"></div>
+
+  <p class="script" style="font-size:24px;">Bismillahir Rohmanir Rohim</p>
+  <p class="small-title" style="margin-top:45px;">Assalomu alaykum</p>
+  <h1 class="main-title">Taklifnoma</h1>
+  <div class="ornament">— ♡ —</div>
+  <p style="font-size:22px;">To'yimizga tashrif buyurishingizni so'raymiz</p>
+
+  <p class="scroll-text">PASTGA SURING</p>
+  <div class="mouse"></div>
+</section>
+
+<section>
+  <div class="guest-box">
+    Aziz Mehmonimiz<br>
+    <b id="guest-name">Nodira</b>
+  </div>
+
+  <p class="small-title" id="event-type">Nikoh to'yi tantanasi</p>
+
+  <div class="names">
+    <div>Javoxirbek</div>
+    <div class="gold">Gulnoza</div>
+  </div>
+
+  <p class="script" style="font-size:22px; margin-top:30px;">
+    Alloh ikki qalbni birlashtirdi
+  </p>
+</section>
+
+<section>
+  <p class="small-title">To'y sanasi</p>
+  <p class="script" style="font-size:24px;" id="formatted-date">1-avgust, Shanba</p>
+
+  <div class="calendar">
+    <h2 id="calendar-month">Avgust 2026</h2>
+
+    <div class="week">
+      <div>Du</div><div>Se</div><div>Ch</div><div>Pa</div><div>Ju</div><div>Sh</div><div>Ya</div>
+    </div>
+
+    <div class="days" id="calendar-days"></div>
+  </div>
+
+  <div class="time">🕘 <b>18:00</b> — Boshlanish vaqti</div>
+</section>
+
+<section>
+  <h2 class="script wish-title">To'yga qadar</h2>
+  <p style="font-size:22px;">Sizni ko'rishni sabrsizlik bilan kutamiz</p>
+
+  <div class="countdown">
+    <div class="count-box"><span id="days">0</span><p>KUN</p></div>
+    <div class="count-box"><span id="hours">0</span><p>SOAT</p></div>
+    <div class="count-box"><span id="minutes">0</span><p>DAQIQA</p></div>
+    <div class="count-box"><span id="seconds">0</span><p>SONIYA</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="small-title">Tantanali marosim</p>
+
+  <div class="hall-img">
+    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80">
+  </div>
+
+  <div class="hall-name" id="location-name">ZARAFSHON TO'YXONASI</div>
+  <div class="script address" id="location-address">“Ishtixon Tumani Qiyot MFY”</div>
+
+  <a class="map-btn" target="_blank" id="map-link" href="http://maps.google.com">
+    📍 XARITADA KO‘RISH
+  </a>
+</section>
+
+<section>
+  <p class="small-title">Samimiy tilak</p>
+  <p style="font-size:24px;">Hurmat bilan:</p>
+
+  <h2 class="script wish-title">Xudoyarovlar oilasi</h2>
+
+  <div class="ornament">— ♡ —</div>
+
+  <p class="wish-text">
+    Allohning marhamati bilan uyushtirilgan ushbu marosimga tashrif buyurishingizni iltimos qilamiz.
+    Duolaringiz bizga kuch beradi.
+  </p>
+
+  <p class="script" style="font-size:22px; margin-top:35px;">
+    Kelishingiz bizga ulkan quvonch bag‘ishlaydi
+  </p>
+</section>
+
+<script>
+// URL parametrlarni o'qib olish
+const urlParams = new URLSearchParams(window.location.search);
+
+// 1. Mehmon ismi
+const guest = urlParams.get('name') || "Nodira";
+document.getElementById('guest-name').innerText = decodeURIComponent(guest);
+
+// 2. To'y turi (nikoh / fotiha)
+const type = urlParams.get('type') || "nikoh";
+if(type.toLowerCase() === "fotiha") {
+  document.getElementById('event-type').innerText = "Fotiha to'yi tantanasi";
+} else {
+  document.getElementById('event-type').innerText = "Nikoh to'yi tantanasi";
+}
+
+// 3. Sana sozlamalari
+const dateParam = urlParams.get('date') || "2026-08-01"; // YYYY-MM-DD
+const weddingDate = new Date(dateParam + "T18:00:00").getTime();
+
+// Kalendarni sanaga qarab moslashtirish
+const monthsUz = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"];
+const weekDaysUz = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
+const d = new Date(dateParam);
+
+if (!isNaN(d.getTime())) {
+  document.getElementById('calendar-month').innerText = `${monthsUz[d.getMonth()]} ${d.getFullYear()}`;
+  document.getElementById('formatted-date').innerText = `${d.getDate()}-${monthsUz[d.getMonth()]}, ${weekDaysUz[d.getDay()]}`;
+  
+  // Kalendar kunlarini generatsiya qilish
+  const year = d.getFullYear();
+  const month = d.getMonth();
+  const firstDayIndex = new Date(year, month, 1).getDay(); 
+  const adjustedFirstDay = firstDayIndex === 0 ? 6 : firstDayIndex - 1; // Du-Ya moslashuvi
+  const totalDays = new Date(year, month + 1, 0).getDate();
+  
+  const daysContainer = document.getElementById('calendar-days');
+  daysContainer.innerHTML = "";
+  
+  for (let i = 0; i < adjustedFirstDay; i++) {
+    daysContainer.innerHTML += "<div></div>";
+  }
+  for (let i = 1; i <= totalDays; i++) {
+    if (i === d.getDate()) {
+      daysContainer.innerHTML += `<div class="active-day">${i}</div>`;
+    } else {
+      daysContainer.innerHTML += `<div>${i}</div>`;
+    }
+  }
+}
+
+// 4. Lokatsiya sozlamalari
+const locName = urlParams.get('loc_name') || "ZARAFSHON TO'YXONASI";
+const locAddr = urlParams.get('loc_addr') || "“Ishtixon Tumani Qiyot MFY”";
+const locLink = urlParams.get('loc_link') || "https://maps.google.com";
+
+document.getElementById('location-name').innerText = decodeURIComponent(locName).toUpperCase();
+document.getElementById('location-address').innerText = `“${decodeURIComponent(locAddr)}”`;
+document.getElementById('map-link').href = decodeURIComponent(locLink);
+
+// Orqaga hisoblash taymeri
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+
+  if (distance <= 0) {
+    document.getElementById('days').innerText = 0;
+    document.getElementById('hours').innerText = 0;
+    document.getElementById('minutes').innerText = 0;
+    document.getElementById('seconds').innerText = 0;
+    return;
+  }
+
+  document.getElementById('days').innerText = Math.floor(distance / (1000*60*60*24));
+  document.getElementById('hours').innerText = Math.floor((distance/(1000*60*60))%24);
+  document.getElementById('minutes').innerText = Math.floor((distance/(1000*60))%60);
+  document.getElementById('seconds').innerText = Math.floor((distance/1000)%60);
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// Musiqa
+const music = document.getElementById("music");
+let playing = false;
+function toggleMusic() {
+  if (!playing) { music.play(); playing = true; } 
+  else { music.pause(); playing = false; }
+}
+</script>
+</body>
+</html>
